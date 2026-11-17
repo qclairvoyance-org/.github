@@ -1,0 +1,41 @@
+# .github/release.yml — groups auto-generated release notes by PR label.
+# Goes in EACH repository (GitHub does not inherit this file from the org .github repo).
+# Used when you click "Generate release notes" on a new release, or run:
+#   gh release create v3.5.0 --generate-notes
+# A PR lands in the FIRST category whose labels match, so order matters.
+# Labels must exist in the repo; create them once with the command at the bottom of this file.
+
+changelog:
+  exclude:
+    labels:
+      - skip-changelog
+  categories:
+    - title: "Breaking changes"
+      labels:
+        - breaking-change
+    - title: "Security"
+      labels:
+        - security
+    - title: "Features"
+      labels:
+        - type:feature
+    - title: "Bug fixes"
+      labels:
+        - type:bug
+        - hotfix
+    - title: "Dependencies"
+      labels:
+        - dependencies
+    - title: "Maintenance"
+      labels:
+        - type:chore
+    - title: "Other changes"
+      labels:
+        - "*"
+
+# Create the labels in a repo (run once per repo, safe to re-run):
+#   R=qclairvoyance-org/<repo>
+#   for l in "breaking-change:B60205" "security:D93F0B" "type:feature:0E8A16" "type:bug:D73A4A" \
+#            "hotfix:B60205" "dependencies:0366D6" "type:chore:C5DEF5" "skip-changelog:EEEEEE"; do
+#     gh label create "${l%:*}" --color "${l##*:}" -R "$R" --force
+#   done
